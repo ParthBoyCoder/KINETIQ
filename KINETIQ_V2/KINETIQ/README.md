@@ -1,4 +1,4 @@
-# KINETIQ V1
+# KINETIQ V2
 
 Arduino Nano firmware for a two-mode experimental mechanics instrument.
 

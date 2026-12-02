@@ -14,6 +14,12 @@ namespace HW {
   constexpr uint32_t SERIAL_BAUD = 115200;
 }
 
+namespace BUTTON {
+  constexpr uint8_t PIN = 4;
+  constexpr uint32_t DEBOUNCE_MS = 35;
+  constexpr uint32_t LONG_PRESS_MS = 1000;
+}
+
 namespace SENSOR {
   // Most common IR obstacle modules are active LOW.
   // Change to HIGH if your module behaves the opposite way.

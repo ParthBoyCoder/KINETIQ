@@ -7,6 +7,7 @@ Arduino Nano firmware for a two-mode experimental mechanics instrument.
 - Arduino Nano (ATmega328P)
 - IR sensor A output: D2
 - IR sensor B output: D3
+- Momentary push button: D4 to GND
 - SSD1306 128x64 I2C OLED, address 0x3C
 - OLED SDA: A4
 - OLED SCL: A5
@@ -24,14 +25,13 @@ Install these Arduino libraries:
 4. Select Arduino Nano / ATmega328P and the correct processor/bootloader option.
 5. Compile and upload.
 
-## Serial commands (115200 baud)
+## Button controls
 
-- `F`: Friction mode
-- `C`: Collision mode
-- `N`: Reset/start a new trial
-- `H`: Return to home screen
+- Wire a normally-open momentary push button between D4 and GND. The firmware enables the internal pull-up resistor.
+- Short press: cycle through Home, Friction, and Collision modes, then back to Home.
+- Hold for 1 second: reset the current trial.
 
-There is no physical mode button in V1.
+The serial monitor runs at 115200 baud and is output-only; it displays status, sensor readings, warnings, and results. It does not accept commands or other input.
 
 ## Friction mode
 

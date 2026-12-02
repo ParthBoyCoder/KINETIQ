@@ -37,10 +37,8 @@ inline void home() {
   oled.println(F("KINETIQ"));
   oled.println(F("Experimental Mechanics"));
   oled.println();
-  oled.println(F("Serial commands:"));
-  oled.println(F("F = Friction mode"));
-  oled.println(F("C = Collision mode"));
-  oled.println(F("N = New trial"));
+  oled.println(F("Tap button: next mode"));
+  oled.println(F("Hold 1s: reset trial"));
   oled.display();
 }
 
@@ -49,8 +47,8 @@ inline void waitingFriction(uint8_t countA, uint8_t countB) {
   oled.println(F("Pass block A -> B"));
   oled.print(F("Gate A: ")); oled.print(countA); oled.println(F("/1"));
   oled.print(F("Gate B: ")); oled.print(countB); oled.println(F("/1"));
-  oled.println();
-  oled.println(F("N = reset trial"));
+  oled.println(F("Tap: next mode"));
+  oled.println(F("Hold 1s: reset"));
   oled.display();
 }
 
@@ -61,7 +59,7 @@ inline void waitingCollision(uint8_t countA, uint8_t countB) {
   oled.println(F("their original gates."));
   oled.print(F("Gate A: ")); oled.print(countA); oled.println(F("/2"));
   oled.print(F("Gate B: ")); oled.print(countB); oled.println(F("/2"));
-  oled.println(F("N = reset trial"));
+  oled.println(F("Tap: next  Hold: reset"));
   oled.display();
 }
 

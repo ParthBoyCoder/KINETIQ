@@ -20,6 +20,12 @@ uint8_t countB = 0;
 uint32_t lastDisplayMs = 0;
 bool oledReady = false;
 
+bool buttonRawReleased = true;
+bool buttonStableReleased = true;
+bool buttonLongPressHandled = false;
+uint32_t buttonRawChangedMs = 0;
+uint32_t buttonPressedMs = 0;
+
 void resetTrial() {
   Sensors::clear();
 
@@ -46,27 +52,56 @@ void selectMode(Mode mode) {
     Serial.println(F("Gate A: block 1 approach, then return."));
     Serial.println(F("Gate B: block 2 approach, then return."));
     Serial.println(F("Both blocks must cross their own gate twice."));
+  } else {
+    Serial.println(F("\n[KINETIQ] Home selected."));
   }
 
   if (oledReady) UI::home();
 }
 
-void handleSerial() {
-  while (Serial.available()) {
-    const char command = toupper(Serial.read());
+void beginButton() {
+  pinMode(BUTTON::PIN, INPUT_PULLUP);
+  buttonRawReleased = digitalRead(BUTTON::PIN) == HIGH;
+  buttonStableReleased = buttonRawReleased;
+  buttonRawChangedMs = millis();
+}
 
-    if (command == 'F') {
-      selectMode(MODE_FRICTION);
-    } else if (command == 'C') {
-      selectMode(MODE_COLLISION);
-    } else if (command == 'N') {
-      resetTrial();
-      Serial.println(F("[KINETIQ] Trial reset. Ready."));
-    } else if (command == 'H') {
-      currentMode = MODE_HOME;
-      resetTrial();
-      if (oledReady) UI::home();
+void advanceMode() {
+  if (currentMode == MODE_HOME) {
+    selectMode(MODE_FRICTION);
+  } else if (currentMode == MODE_FRICTION) {
+    selectMode(MODE_COLLISION);
+  } else {
+    selectMode(MODE_HOME);
+  }
+}
+
+void handleButton() {
+  const uint32_t now = millis();
+  const bool rawReleased = digitalRead(BUTTON::PIN) == HIGH;
+
+  if (rawReleased != buttonRawReleased) {
+    buttonRawReleased = rawReleased;
+    buttonRawChangedMs = now;
+  }
+
+  if (now - buttonRawChangedMs >= BUTTON::DEBOUNCE_MS &&
+      buttonStableReleased != buttonRawReleased) {
+    buttonStableReleased = buttonRawReleased;
+
+    if (!buttonStableReleased) {
+      buttonPressedMs = now;
+      buttonLongPressHandled = false;
+    } else if (!buttonLongPressHandled) {
+      advanceMode();
     }
+  }
+
+  if (!buttonStableReleased && !buttonLongPressHandled &&
+      now - buttonPressedMs >= BUTTON::LONG_PRESS_MS) {
+    resetTrial();
+    Serial.println(F("[KINETIQ] Trial reset. Ready."));
+    buttonLongPressHandled = true;
   }
 }
 
@@ -210,12 +245,12 @@ void setup() {
   Serial.println(F(" KINETIQ — Experimental Mechanics"));
   Serial.println(F(" Arduino Nano / V1"));
   Serial.println(F("================================"));
-  Serial.println(F("Commands:"));
-  Serial.println(F(" F = Friction mode"));
-  Serial.println(F(" C = Collision mode"));
-  Serial.println(F(" N = New trial"));
-  Serial.println(F(" H = Home"));
+  Serial.println(F("Button: short press cycles modes."));
+  Serial.println(F("Hold for 1 second to reset the trial."));
+  Serial.println(F("Serial monitor is output only."));
   Serial.println(F("--------------------------------"));
+
+  beginButton();
 
   if (!oledReady) {
     Serial.println(F("[WARNING] OLED not detected. Serial still works."));
@@ -225,7 +260,7 @@ void setup() {
 }
 
 void loop() {
-  handleSerial();
+  handleButton();
   collectEvents();
   updateDisplay();
   reportOverflows();

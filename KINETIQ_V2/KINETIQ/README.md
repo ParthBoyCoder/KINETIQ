@@ -71,4 +71,4 @@ For reflective IR obstacle modules, the effective optical length may not equal t
 
 The sensor's active output is assumed LOW and `INPUT_PULLUP` is enabled. Confirm this with your exact sensor module before running experiments. If the output is active HIGH, change `SENSOR::ACTIVE_LEVEL` and use the appropriate electrical input configuration.
 
-This is V1 acquisition and calculation firmware, not a claim of laboratory-grade accuracy. Validate repeated measurements against an independent timing/reference method before presenting results.
+This is V2 acquisition and calculation firmware, not a claim of laboratory-grade accuracy. Validate repeated measurements against an independent timing/reference method before presenting results.

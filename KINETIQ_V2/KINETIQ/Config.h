@@ -1,7 +1,7 @@
 #pragma once
 #include <Arduino.h>
 
-// KINETIQ V1 — edit experimental values here.
+// KINETIQ V2 — edit experimental values here.
 // Units: metres, kilograms, seconds, degrees.
 
 namespace HW {

@@ -15,6 +15,7 @@ inline bool begin() {
   oled.clearDisplay();
   oled.setTextColor(SSD1306_WHITE);
   oled.setTextSize(1);
+  oled.setTextWrap(false);
   return true;
 }
 
@@ -59,9 +60,13 @@ inline void home() {
   oled.clearDisplay();
   oled.setCursor(0, 0);
   oled.println(F("KINETIQ"));
-  oled.println(F("Experimental Mechanics"));
-  oled.println();
+  oled.setCursor(0, 12);
+  oled.println(F("Experimental"));
+  oled.setCursor(0, 22);
+  oled.println(F("Mechanics"));
+  oled.setCursor(0, 38);
   oled.println(F("Tap button: next mode"));
+  oled.setCursor(0, 48);
   oled.println(F("Hold 1s: reset trial"));
   oled.display();
 }
@@ -83,7 +88,7 @@ inline void waitingCollision(uint8_t countA, uint8_t countB) {
   oled.println(F("their original gates."));
   oled.print(F("Gate A: ")); oled.print(countA); oled.println(F("/2"));
   oled.print(F("Gate B: ")); oled.print(countB); oled.println(F("/2"));
-  oled.println(F("Tap: next  Hold: reset"));
+  oled.println(F("Tap next; hold reset"));
   oled.display();
 }
 

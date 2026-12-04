@@ -15,12 +15,36 @@ inline bool begin() {
   oled.clearDisplay();
   oled.setTextColor(SSD1306_WHITE);
   oled.setTextSize(1);
-  oled.setCursor(0, 0);
-  oled.println(F("KINETIQ"));
-  oled.println(F("Experimental Mechanics"));
-  oled.println(F("Starting..."));
-  oled.display();
   return true;
+}
+
+inline void bootAnimation() {
+  const char logo[] = "KINETIQ";
+  const uint8_t orbitX[] = {64, 70, 72, 70, 64, 58, 56, 58};
+  const uint8_t orbitY[] = {4, 6, 12, 18, 20, 18, 12, 6};
+
+  for (uint8_t frame = 0; frame < 8; frame++) {
+    oled.clearDisplay();
+    oled.drawRoundRect(3, 3, 122, 58, 8, SSD1306_WHITE);
+    oled.drawCircle(64, 12, 8, SSD1306_WHITE);
+    oled.fillCircle(orbitX[frame], orbitY[frame], 2, SSD1306_WHITE);
+
+    oled.setTextSize(2);
+    oled.setCursor(22, 23);
+    for (uint8_t letter = 0; letter <= frame; letter++) {
+      oled.write(logo[letter]);
+    }
+
+    oled.setTextSize(1);
+    oled.setCursor(7, 44);
+    oled.print(F("MECHANICS IN MOTION"));
+    oled.drawRect(18, 55, 92, 3, SSD1306_WHITE);
+    oled.fillRect(20, 56, (frame + 1) * 11, 1, SSD1306_WHITE);
+    oled.display();
+    delay(100);
+  }
+
+  delay(300);
 }
 
 inline void header(const __FlashStringHelper *mode) {

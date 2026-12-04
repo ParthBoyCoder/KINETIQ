@@ -237,9 +237,10 @@ void reportOverflows() {
 
 void setup() {
   Serial.begin(HW::SERIAL_BAUD);
-  Sensors::begin();
-
   oledReady = UI::begin();
+  if (oledReady) UI::bootAnimation();
+
+  Sensors::begin();
 
   Serial.println(F("\n================================"));
   Serial.println(F(" KINETIQ — Experimental Mechanics"));
